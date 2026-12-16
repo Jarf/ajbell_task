@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Clock\SystemClock;
+use App\Http\AppFactory;
 use App\Ingest\FundMapper;
 use App\Ingest\FundSource;
 use App\Ingest\RefreshFunds;
@@ -23,6 +24,9 @@ $repository = new PdoFundRepository($pdo);
 $source = new FundSource(new Client(), $config['sources'], $config['timeout'], $config['connect_timeout']);
 
 return [
+    'http' => AppFactory::create($repository, static function (string $message): void {
+        error_log($message);
+    }),
     'migrator' => new Migrator($pdo, __DIR__ . '/migrations'),
     'refresh' => new RefreshFunds($source, new FundMapper(), $repository, new SystemClock()),
 ];

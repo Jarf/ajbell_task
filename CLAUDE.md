@@ -21,7 +21,7 @@ Evaluated on: clarity, standardisation, relevant tech, performance, error handli
 - declare(strict_types=1) in every file. PSR-12. PSR-4 under App\ => src/.
 
 ## Layout
-- public/index.php      front controller, nothing else
+- public/index.php      front controller, plus a last-resort problem response
 - bootstrap.php         builds and wires every object
 - config/funds.php      source URLs, database path, timeouts
 - migrations/           plain .sql files, applied in order by bin/migrate
@@ -37,7 +37,8 @@ Evaluated on: clarity, standardisation, relevant tech, performance, error handli
                         SqliteConnection (the only place PDO is opened)
 - src/Ingest/           FundSource (HTTP client), SourceResult, FundMapper,
                         InvalidFundPayload, RefreshFunds, RefreshReport
-- src/Http/             routes, request handlers, error handler
+- src/Http/             AppFactory (routes), HealthHandler and other request
+                        handlers, ErrorHandler, ProblemDetails
 - tests/                mirrors src/, plus tests/fixtures/*.json and
                         tests/FundFactory.php
 - PLAN.md               build plan

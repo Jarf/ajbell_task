@@ -130,3 +130,15 @@ per fund.
 ## Refresh needs a migrated database
 `bin/refresh` exits 1 before fetching if any migration is pending.
 Trade-off: it will not apply migrations itself.
+
+## Problem details
+Every error uses `type: about:blank`, so `title` is the status phrase and
+`detail` carries the explanation. A 500 has a fixed detail; the cause is logged.
+Trade-off: clients cannot tell two problems with one status apart by `type`.
+
+## Health and startup failures
+`/health` returns 503 when no fund is stored or the query fails. If startup
+itself fails, for example the database cannot be opened, Slim's handler does
+not exist yet, so `public/index.php` returns a 500 problem from any URL.
+Trade-off: the front controller holds a little error handling, and `/health`
+answers 500, not 503, when the database cannot even be opened.

@@ -8,3 +8,4 @@ parameters:
         - bin/migrate
         - bin/refresh
         - bootstrap.php
+        - public
