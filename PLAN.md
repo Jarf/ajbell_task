@@ -270,6 +270,7 @@ Each step is one behaviour plus its tests. It ends with `composer check` output 
     - One test per rule: unknown, repeated, non-numeric, out of range, bad sort, bad order.
     - One test where several invalid parameters are all listed in `invalidParams`.
 15. **GET /funds list response.** It returns data plus meta (page, perPage, total, totalPages, lastRefreshedAt), tested end to end through InMemory.
+    - Each item in `data` has the same shape as `GET /funds/{sedol}`, built by `FundResource`.
 16. **README.** Covers setup, serve, the cron example and the API reference, plus a manual smoke run against live data with its real output.
 
 ## Verification

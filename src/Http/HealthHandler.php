@@ -34,11 +34,9 @@ final class HealthHandler
             return ProblemDetails::response(503, 'No fund data yet: run php bin/refresh.');
         }
 
-        $response->getBody()->write(json_encode(
+        return JsonResponse::write(
+            $response,
             ['status' => 'ok', 'lastRefreshedAt' => $lastRefreshedAt->format(DATE_ATOM)],
-            JSON_THROW_ON_ERROR,
-        ));
-
-        return $response->withHeader('Content-Type', 'application/json');
+        );
     }
 }

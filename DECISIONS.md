@@ -142,3 +142,12 @@ itself fails, for example the database cannot be opened, Slim's handler does
 not exist yet, so `public/index.php` returns a 500 problem from any URL.
 Trade-off: the front controller holds a little error handling, and `/health`
 answers 500, not 503, when the database cannot even be opened.
+
+## One fund shape
+`GET /funds` items and `GET /funds/{sedol}` use the same shape, inside `data`.
+Trade-off: a list page carries objectives, documents and holdings that a list
+view may not need, in exchange for one contract.
+
+## Unknown SEDOL
+The path SEDOL is upper-cased. A 404 does not repeat it, as it may not be valid
+UTF-8. There is no format check: anything not stored is simply not found.

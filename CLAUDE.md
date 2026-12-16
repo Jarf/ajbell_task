@@ -37,8 +37,8 @@ Evaluated on: clarity, standardisation, relevant tech, performance, error handli
                         SqliteConnection (the only place PDO is opened)
 - src/Ingest/           FundSource (HTTP client), SourceResult, FundMapper,
                         InvalidFundPayload, RefreshFunds, RefreshReport
-- src/Http/             AppFactory (routes), HealthHandler and other request
-                        handlers, ErrorHandler, ProblemDetails
+- src/Http/             AppFactory (routes), HealthHandler, ShowFundHandler,
+                        FundResource, JsonResponse, ErrorHandler, ProblemDetails
 - tests/                mirrors src/, plus tests/fixtures/*.json and
                         tests/FundFactory.php
 - PLAN.md               build plan
