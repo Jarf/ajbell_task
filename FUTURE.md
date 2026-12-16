@@ -12,3 +12,5 @@
 - Test against a file database that the API keeps reading, without mixing old
   and new rows, while a refresh writes (WAL). The tests use `:memory:`, where
   WAL does not apply.
+- Retry failed fetches with exponential backoff and jitter, honouring
+  `Retry-After` on a 429, with a cap so a run finishes before the next starts.

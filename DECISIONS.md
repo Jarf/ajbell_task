@@ -107,3 +107,14 @@ Trade-off: very old system SQLite libraries are not supported.
   when the page is empty.
 - Reads run in a transaction, so a concurrent refresh cannot mix old and new
   rows.
+
+## Fetching
+`FundSource` fetches all funds concurrently with Guzzle. Only a 200 with a body
+that parses as JSON counts; redirects are not followed, so a moved source is
+noticed. Any Guzzle exception is a failed fetch for that fund alone.
+Trade-off: a permanent redirect needs a config change.
+
+## No retries
+A failed fetch is not retried: cron runs again in 15 minutes and the last good
+record is kept meanwhile.
+Trade-off: a brief fault or a 429 delays that fund's update by one cycle.
