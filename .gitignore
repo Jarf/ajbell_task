@@ -1,0 +1,44 @@
+# Dependencies (composer.lock stays committed)
+/vendor/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+auth.json
+
+# Local SQLite database (bin/migrate recreates it)
+/var/*
+!/var/.gitkeep
+*.sqlite
+*.sqlite-journal
+*.sqlite-shm
+*.sqlite-wal
+
+# Test and tooling output
+/.phpunit.cache/
+.phpunit.result.cache
+/coverage/
+.php-cs-fixer.cache
+/phpstan-baseline.neon.bak
+*.log
+
+# Claude Code: personal settings only.
+# CLAUDE.md, .claude/settings.json and the exported transcript stay committed.
+.claude/settings.local.json
+CLAUDE.local.md
+
+# Editors and IDEs
+/.idea/
+/.vscode/
+/.fleet/
+/.zed/
+/.nova/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
