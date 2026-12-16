@@ -31,6 +31,15 @@ Every field except SRRI is required. An invalid payload is rejected and the
 fund's last good record is kept. Empty documents and holdings are allowed.
 Trade-off: a source change to any required field stops that fund updating.
 
+Further rules:
+- A negative price or ongoing charge is rejected. Negative allocation and
+  holding weightings are accepted, as short positions can be real.
+- An empty string is treated as missing.
+- A missing `SRRI` key is rejected; only an explicit `null` means no SRRI, so a
+  renamed source key cannot silently blank it.
+
+`FundMapper` takes decoded JSON: transport and parsing stay in `FundSource`.
+
 ## lastRefreshedAt and health
 `lastRefreshedAt` is the newest `fetched_at` across funds; there is no refresh
 run table. `/health` returns 503 while no fund is stored.
