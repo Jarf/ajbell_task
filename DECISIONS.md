@@ -92,3 +92,18 @@ Each `.sql` file is applied once, in name order, in one transaction with its
 foreign keys and WAL are always set.
 Trade-off: there are no down migrations, and a migration cannot use statements
 that SQLite forbids inside a transaction.
+
+## SQLite 3.30.0 minimum
+`PdoFundRepository` uses UPSERT (3.24.0) and `NULLS LAST` (3.30.0).
+`EnvironmentTest` fails on anything older.
+Trade-off: very old system SQLite libraries are not supported.
+
+## PDO repository
+- Floats are bound as full-precision text, because PDO has no float type and
+  casts to 14 significant digits. SQLite's text conversion can still differ in
+  the last digit for some long values; the source's short decimals are exact.
+- `fetched_at` is always `YYYY-MM-DDTHH:MM:SS+00:00`, so `MAX` finds the newest.
+- Lists are loaded in one query per table for the whole page, and not at all
+  when the page is empty.
+- Reads run in a transaction, so a concurrent refresh cannot mix old and new
+  rows.

@@ -232,10 +232,10 @@ Each step is one behaviour plus its tests. It ends with `composer check` output 
    - `migrations/001_create_funds.sql`, `src/Storage/Migrator.php` and `bin/migrate`.
    - `config/funds.php` (database path only), `src/Storage/SqliteConnection.php` and `var/.gitkeep`.
    - Tests: files apply in order, a re-run is a no-op, and applied versions are recorded.
-8. **PdoFundRepository: save, findBySedol and lastRefreshedAt.**
-   - It passes the step-5 contract on SQLite `:memory:`.
-   - Child rows are replaced inside a transaction.
-9. **PdoFundRepository: search.** It passes the step-6 contract in SQL, including the case-insensitive sector test and both null-SRRI ordering tests.
+8–9. **PdoFundRepository** (built as one step).
+   - `save`, `findBySedol`, `lastRefreshedAt` and `search` pass the whole contract on SQLite `:memory:`, including the case-insensitive sector test and both null-SRRI ordering tests.
+   - Child rows are replaced inside a transaction; lists are loaded in three queries per page.
+   - Needs SQLite 3.30.0 or later.
 10. **FundSource**, which adds guzzlehttp/guzzle.
     - It fetches the configured URLs concurrently, with timeouts.
     - Anything other than a 200 with valid JSON counts as a failed fetch for that fund.
