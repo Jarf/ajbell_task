@@ -69,6 +69,28 @@ final class FundMapperTest extends TestCase
         self::assertSame(2.76007, $fund->topHoldings[9]->weighting);
     }
 
+    #[DataProvider('variedValues')]
+    public function testOtherRatingsAndChargesAreMappedUnchanged(int $rating, string $label, float $charge): void
+    {
+        $payload = self::fixture('BYW8RV9');
+        $payload = self::change($payload, 'data.ratings.analystRating', $rating);
+        $payload = self::change($payload, 'data.ratings.analystRatingLabel', $label);
+        $payload = self::change($payload, 'data.quote.ongoingCharge', $charge);
+
+        $fund = $this->map($payload);
+
+        self::assertSame($rating, $fund->analystRating);
+        self::assertSame($label, $fund->analystRatingLabel);
+        self::assertSame($charge, $fund->ongoingCharge);
+    }
+
+    /** @return iterable<string, array{int, string, float}> */
+    public static function variedValues(): iterable
+    {
+        yield 'low rating, high charge' => [1, 'Gold', 1.75];
+        yield 'high rating, small charge' => [5, 'Negative', 0.06];
+    }
+
     public function testNullSrriIsKept(): void
     {
         self::assertNull($this->map(self::fixture('BYW8RX1'), 'BYW8RX1')->srri);
