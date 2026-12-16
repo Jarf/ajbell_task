@@ -78,3 +78,10 @@ Trade-off: precision beyond 8 decimal places is dropped from the GBP value.
 `Fund` converts `fetchedAt` to UTC and drops microseconds, so every repository
 returns the same value and stored text sorts in time order.
 Trade-off: sub-second precision and the original offset are lost.
+
+## Search ordering
+Ties are broken by SEDOL ascending, even when `order=desc`, and a null SRRI
+sorts last in both directions. Text filters and sorts ignore ASCII case only,
+which PHP's `strcasecmp` and SQLite's `NOCASE` share.
+Trade-off: `desc` is not the exact reverse of `asc`, and accented letters sort
+by their bytes.
