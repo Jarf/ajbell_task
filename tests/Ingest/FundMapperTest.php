@@ -50,7 +50,7 @@ final class FundMapperTest extends TestCase
         self::assertSame('Neutral', $fund->analystRatingLabel);
         self::assertSame(4, $fund->srri);
         self::assertStringStartsWith('The investment objective of the fund', $fund->objective);
-        self::assertSame($fetchedAt, $fund->fetchedAt);
+        self::assertEquals($fetchedAt, $fund->fetchedAt);
         self::assertSame(
             ['Factsheet', 'KIID', 'Prospectus'],
             array_map(static fn (Document $d): string => $d->type, $fund->documents),

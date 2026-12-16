@@ -108,6 +108,7 @@ public function findBySedol(string $sedol): ?Fund;      // null when unknown
 public function search(FundFilter $filter): FundPage;   // filter + sort + page
 public function lastRefreshedAt(): ?DateTimeImmutable;  // MAX(fetched_at), null when empty
 ```
+`search` joins the interface in step 6, with `FundFilter` and `FundPage`.
 
 ## 4. SQLite schema (migrations/001_create_funds.sql)
 ```sql
@@ -209,14 +210,15 @@ Each step is one behaviour plus its tests. It ends with `composer check` output 
    - Tests use the 4 real fixtures and check the shape, mapped names, the stripped `FUND:` prefix, the null SRRI and GBP vs GBX.
    - Synthetic tests cover a missing section, a wrong type, an unknown currency, a marketCode mismatch and an int zero.
 5. **Repository contract: save and findBySedol.**
-   - `FundRepository` (the full interface in section 3), `InMemoryFundRepository`, and the abstract `FundRepositoryContractTest` with an InMemory subclass.
+   - `FundRepository` (`save`, `findBySedol`, `lastRefreshedAt`), `InMemoryFundRepository`, and the abstract `FundRepositoryContractTestCase` with an InMemory subclass.
+   - `Fund` normalises `fetchedAt` to UTC and drops microseconds.
    - Cases:
      - a save followed by a find round-trips;
      - an unknown SEDOL returns null;
      - a re-save replaces the record;
      - `lastRefreshedAt` is null when empty and MAX otherwise.
 6. **Repository contract: search.**
-   - `FundFilter` and `FundPage`, with InMemory implementing `search`.
+   - Add `search(FundFilter $filter): FundPage` to the interface, with `FundFilter` and `FundPage`; InMemory implements it.
    - Contract cases:
      - each filter, including 0 as a valid value;
      - **sector matches case-insensitively**, so `flexible investment` matches `Flexible Investment`;

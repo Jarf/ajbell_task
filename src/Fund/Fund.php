@@ -5,9 +5,13 @@ declare(strict_types=1);
 namespace App\Fund;
 
 use DateTimeImmutable;
+use DateTimeZone;
 
 final readonly class Fund
 {
+    /** UTC, whole seconds. */
+    public DateTimeImmutable $fetchedAt;
+
     /**
      * @param string                $lastPriceDate YYYY-MM-DD
      * @param list<Document>        $documents
@@ -28,7 +32,10 @@ final readonly class Fund
         public array $documents,
         public array $assetAllocation,
         public array $topHoldings,
-        public DateTimeImmutable $fetchedAt,
+        DateTimeImmutable $fetchedAt,
     ) {
+        // Normalised here so every repository stores and compares the same value.
+        $utc = $fetchedAt->setTimezone(new DateTimeZone('UTC'));
+        $this->fetchedAt = $utc->setTime((int) $utc->format('H'), (int) $utc->format('i'), (int) $utc->format('s'));
     }
 }

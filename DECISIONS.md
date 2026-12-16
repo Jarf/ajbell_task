@@ -73,3 +73,8 @@ Trade-off: they are a snapshot, so tests will not notice the source changing.
 The GBP value of a GBX price is rounded to 8 decimal places, so 146.588 gives
 1.46588 and not 1.4658799999999998. The original value is stored as received.
 Trade-off: precision beyond 8 decimal places is dropped from the GBP value.
+
+## fetchedAt is UTC, to the second
+`Fund` converts `fetchedAt` to UTC and drops microseconds, so every repository
+returns the same value and stored text sorts in time order.
+Trade-off: sub-second precision and the original offset are lost.
