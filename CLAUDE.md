@@ -43,6 +43,7 @@ Evaluated on: clarity, standardisation, relevant tech, performance, error handli
                         ErrorHandler, ProblemDetails
 - tests/                mirrors src/, plus tests/fixtures/*.json and
                         tests/FundFactory.php
+- README.md             setup, cron and API reference
 - PLAN.md               build plan
 - DECISIONS.md          design decisions, trade-offs and open questions
 - FUTURE.md             ideas outside the brief
@@ -67,7 +68,8 @@ Evaluated on: clarity, standardisation, relevant tech, performance, error handli
 - One step setup: composer setup                    (install + migrate + refresh)
 - Serve:    composer serve
 - Refresh:  php bin/refresh
-- Schedule: */15 * * * * php /path/to/bin/refresh    (cron example, README only)
+- Schedule: */15 * * * * cd /path/to/project && php bin/refresh >> var/refresh.log 2>&1
+            (cron example, README only)
 - Test:     vendor/bin/phpunit
 - One test: vendor/bin/phpunit --filter FundRepositoryContractTest
 - Format:   vendor/bin/php-cs-fixer fix --dry-run --diff    (drop the flags to fix)

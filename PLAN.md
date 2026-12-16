@@ -272,6 +272,8 @@ Each step is one behaviour plus its tests. It ends with `composer check` output 
 15. **GET /funds list response.** It returns data plus meta (page, perPage, total, totalPages, lastRefreshedAt), tested end to end through InMemory.
     - Each item in `data` has the same shape as `GET /funds/{sedol}`, built by `FundResource`.
 16. **README.** Covers setup, serve, the cron example and the API reference, plus a manual smoke run against live data with its real output.
+    - `composer.json` also requires `ext-pdo_sqlite`.
+    - Verified from a fresh copy of the working tree with an empty Composer cache.
 
 ## Verification
 - Every step runs `composer check` (php-cs-fixer dry-run, phpstan, phpunit) and shows the real output.

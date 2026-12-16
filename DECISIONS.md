@@ -109,7 +109,8 @@ Trade-off: very old system SQLite libraries are not supported.
   rows.
 
 ## Fetching
-`FundSource` fetches all funds concurrently with Guzzle. Only a 200 with a body
+`FundSource` fetches all funds with Guzzle, concurrently when `curl` is
+available. Only a 200 with a body
 that parses as JSON counts; redirects are not followed, so a moved source is
 noticed. Any Guzzle exception is a failed fetch for that fund alone.
 Trade-off: a permanent redirect needs a config change.
@@ -165,3 +166,13 @@ funds stored, `GET /funds` is a 200 with an empty list; `/health` is what
 reports unavailable.
 Trade-off: it is read separately from the page, so during a refresh it can be
 newer than the funds listed.
+
+## pdo_sqlite is a declared requirement
+`composer.json` requires `ext-pdo_sqlite`, so a machine without it fails at
+install rather than at the first migration.
+
+## Dependencies are not committed
+`vendor/` is left out of the repository, so the first `composer setup` needs
+access to Packagist as well as the fund URLs.
+Trade-off: the brief asks for no external access beyond the fund data; after
+installation that holds.
