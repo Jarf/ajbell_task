@@ -59,3 +59,8 @@ PHPUnit 12.5 because 13 needs PHP >= 8.4.1 and I have pinned it to 8.4.0 as per 
 `tests/fixtures/{SEDOL}.json` are the four live responses saved unchanged on
 2026-12-16, so tests never reach the live URLs.
 Trade-off: they are a snapshot, so tests will not notice the source changing.
+
+## GBP price rounding
+The GBP value of a GBX price is rounded to 8 decimal places, so 146.588 gives
+1.46588 and not 1.4658799999999998. The original value is stored as received.
+Trade-off: precision beyond 8 decimal places is dropped from the GBP value.
