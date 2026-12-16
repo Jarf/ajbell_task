@@ -9,7 +9,7 @@ Evaluated on: clarity, standardisation, relevant tech, performance, error handli
 ## Stack
 - PHP 8.4+, plain PHP for all domain, ingest and storage code.
 - Slim 4 + slim/psr7 for the HTTP layer only.
-- PDO + SQLite for storage. No ORM.
+- PDO + SQLite 3.30+ for storage. No ORM.
 - Guzzle for fetching the source data.
 - Dev only: PHPUnit, PHPStan, PHP-CS-Fixer.
 

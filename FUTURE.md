@@ -9,3 +9,6 @@
 - OpenAPI description.
 - `/v1` versioning.
 - A user interface.
+- Test against a file database that the API keeps reading, without mixing old
+  and new rows, while a refresh writes (WAL). The tests use `:memory:`, where
+  WAL does not apply.
