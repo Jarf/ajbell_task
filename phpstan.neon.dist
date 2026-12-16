@@ -6,3 +6,5 @@ parameters:
         - tests
         - config
         - bin/migrate
+        - bin/refresh
+        - bootstrap.php

@@ -54,6 +54,19 @@ final class MigratorTest extends TestCase
         self::assertSame(['002_create.sql'], $migrator->migrate());
     }
 
+    public function testPendingListsUnappliedFilesWithoutChangingTheDatabase(): void
+    {
+        $this->write('001_create.sql', 'CREATE TABLE a (v TEXT);');
+        $pdo = SqliteConnection::open(':memory:');
+        $migrator = new Migrator($pdo, $this->directory);
+
+        self::assertSame(['001_create.sql'], $migrator->pending());
+        self::assertSame([], $this->column($pdo, 'SELECT name FROM sqlite_master'));
+
+        $migrator->migrate();
+        self::assertSame([], $migrator->pending());
+    }
+
     public function testFailedMigrationLeavesNothingBehind(): void
     {
         $this->write('001_good.sql', 'CREATE TABLE a (v TEXT);');

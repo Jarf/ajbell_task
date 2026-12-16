@@ -118,3 +118,15 @@ Trade-off: a permanent redirect needs a config change.
 A failed fetch is not retried: cron runs again in 15 minutes and the last good
 record is kept meanwhile.
 Trade-off: a brief fault or a 429 delays that fund's update by one cycle.
+
+## Each fund catches Exception
+`RefreshFunds` catches `Exception` around one fund's map and save, so a bad
+payload or a database error is reported for that fund and the others still
+update. PHP `Error`s are not caught: they mean a bug and stop the run. Nothing
+is swallowed, as every failure is printed and the exit code is 1.
+Trade-off: a fault that hits every fund, such as a full disk, is reported once
+per fund.
+
+## Refresh needs a migrated database
+`bin/refresh` exits 1 before fetching if any migration is pending.
+Trade-off: it will not apply migrations itself.

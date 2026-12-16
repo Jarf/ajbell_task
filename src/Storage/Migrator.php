@@ -20,29 +20,42 @@ final class Migrator
     /** @return list<string> the files applied by this run */
     public function migrate(): array
     {
+        $this->pdo->exec(
+            'CREATE TABLE IF NOT EXISTS schema_migrations (version TEXT PRIMARY KEY, applied_at TEXT NOT NULL)',
+        );
+
+        $applied = $this->pending();
+        foreach ($applied as $version) {
+            $this->apply("{$this->directory}/{$version}", $version);
+        }
+
+        return $applied;
+    }
+
+    /** @return list<string> the files not yet applied; changes nothing */
+    public function pending(): array
+    {
         $files = is_dir($this->directory) ? glob("{$this->directory}/*.sql") : false;
 
         if ($files === false) {
             throw new RuntimeException("Cannot read migrations from {$this->directory}");
         }
 
-        $this->pdo->exec(
-            'CREATE TABLE IF NOT EXISTS schema_migrations (version TEXT PRIMARY KEY, applied_at TEXT NOT NULL)',
-        );
-        $done = $this->pdo->query('SELECT version FROM schema_migrations');
-        $done = $done === false ? [] : $done->fetchAll(PDO::FETCH_COLUMN);
+        return array_values(array_diff(array_map(basename(...), $files), $this->applied()));
+    }
 
-        $applied = [];
-        foreach ($files as $file) {
-            $version = basename($file);
+    /** @return list<string> */
+    private function applied(): array
+    {
+        $table = $this->pdo->query("SELECT 1 FROM sqlite_master WHERE name = 'schema_migrations'");
 
-            if (!in_array($version, $done, true)) {
-                $this->apply($file, $version);
-                $applied[] = $version;
-            }
+        if ($table === false || $table->fetchColumn() === false) {
+            return [];
         }
 
-        return $applied;
+        $versions = $this->pdo->query('SELECT version FROM schema_migrations');
+
+        return $versions === false ? [] : array_values(array_filter($versions->fetchAll(PDO::FETCH_COLUMN), is_string(...)));
     }
 
     /** The file and its record commit together, or not at all. */

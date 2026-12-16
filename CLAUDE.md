@@ -35,8 +35,8 @@ Evaluated on: clarity, standardisation, relevant tech, performance, error handli
 - src/Clock/            Clock (interface), SystemClock, FixedClock
 - src/Storage/          PdoFundRepository, InMemoryFundRepository, Migrator,
                         SqliteConnection (the only place PDO is opened)
-- src/Ingest/           FundSource (HTTP client), FundMapper, InvalidFundPayload,
-                        RefreshFunds
+- src/Ingest/           FundSource (HTTP client), SourceResult, FundMapper,
+                        InvalidFundPayload, RefreshFunds, RefreshReport
 - src/Http/             routes, request handlers, error handler
 - tests/                mirrors src/, plus tests/fixtures/*.json and
                         tests/FundFactory.php

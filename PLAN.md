@@ -249,13 +249,15 @@ Each step is one behaviour plus its tests. It ends with `composer check` output 
       - malformed JSON;
       - 200 with a non-JSON body (`tests/fixtures/non-json-body.xml`).
 11. **RefreshFunds and bin/refresh.**
+    - `bootstrap.php` is created here, and `bin/migrate` and `bin/refresh` use it.
+    - `bin/refresh` exits non-zero with a message if migrations are pending.
     - Tests:
       - one bad fund leaves the others updated;
       - the last good record is untouched;
       - fetchedAt comes from FixedClock;
       - the exit code reflects failures.
 12. **HTTP skeleton and /health**, which adds slim/slim and slim/psr7.
-    - `bootstrap.php`, `public/index.php`, and a problem+json error handler.
+    - `public/index.php`, a problem+json error handler, and the HTTP app wired in `bootstrap.php`.
     - Tests:
       - /health returns 200 with data;
       - /health returns a 503 problem when the DB is empty;
