@@ -54,3 +54,8 @@ unfiltered results.
 
 ## PHPUnit version
 PHPUnit 12.5 because 13 needs PHP >= 8.4.1 and I have pinned it to 8.4.0 as per the current supported PHP versions
+
+## Source fixtures
+`tests/fixtures/{SEDOL}.json` are the four live responses saved unchanged on
+2026-12-16, so tests never reach the live URLs.
+Trade-off: they are a snapshot, so tests will not notice the source changing.
