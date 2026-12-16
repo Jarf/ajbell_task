@@ -14,3 +14,4 @@
   WAL does not apply.
 - Retry failed fetches with exponential backoff and jitter, honouring
   `Retry-After` on a 429, with a cap so a run finishes before the next starts.
+- I'd like to add security and authentication with API keys or OAuth client credentials
