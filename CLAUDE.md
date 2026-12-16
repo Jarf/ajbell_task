@@ -38,7 +38,8 @@ Evaluated on: clarity, standardisation, relevant tech, performance, error handli
 - src/Ingest/           FundSource (HTTP client), SourceResult, FundMapper,
                         InvalidFundPayload, RefreshFunds, RefreshReport
 - src/Http/             AppFactory (routes), HealthHandler, ShowFundHandler,
-                        FundResource, JsonResponse, ErrorHandler, ProblemDetails
+                        FundResource, JsonResponse, ListFundsQuery, InvalidQuery,
+                        ErrorHandler, ProblemDetails
 - tests/                mirrors src/, plus tests/fixtures/*.json and
                         tests/FundFactory.php
 - PLAN.md               build plan

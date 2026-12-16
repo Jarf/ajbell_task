@@ -151,3 +151,10 @@ view may not need, in exchange for one contract.
 ## Unknown SEDOL
 The path SEDOL is upper-cased. A 404 does not repeat it, as it may not be valid
 UTF-8. There is no format check: anything not stored is simply not found.
+
+## Query parsing
+`ListFundsQuery` reads the raw query string, so a repeated name is seen and
+rejected rather than silently overwritten. Whole numbers are limited to nine
+digits with no leading zeros. An unknown sector is an empty result, not a 400.
+Trade-off: a little parsing of our own, and stricter number formats than PHP
+would accept.

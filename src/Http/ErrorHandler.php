@@ -22,6 +22,10 @@ final class ErrorHandler
 
     public function __invoke(ServerRequestInterface $request, Throwable $error): ResponseInterface
     {
+        if ($error instanceof InvalidQuery) {
+            return ProblemDetails::response(400, $error->getMessage(), ['invalidParams' => $error->invalidParams]);
+        }
+
         if ($error instanceof HttpNotFoundException) {
             return ProblemDetails::response(404, 'No resource matches this URL.');
         }

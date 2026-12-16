@@ -22,9 +22,11 @@ final class ProblemDetails
             'detail' => $detail,
         ] + $extensions;
 
-        $response->getBody()->write(
-            json_encode($problem, JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE),
-        );
+        // Substitution: a client's parameter name may not be valid UTF-8.
+        $response->getBody()->write(json_encode(
+            $problem,
+            JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE,
+        ));
 
         return $response->withHeader('Content-Type', 'application/problem+json');
     }
