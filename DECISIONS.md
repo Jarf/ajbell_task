@@ -85,3 +85,10 @@ sorts last in both directions. Text filters and sorts ignore ASCII case only,
 which PHP's `strcasecmp` and SQLite's `NOCASE` share.
 Trade-off: `desc` is not the exact reverse of `asc`, and accented letters sort
 by their bytes.
+
+## Migrations and connections
+Each `.sql` file is applied once, in name order, in one transaction with its
+`schema_migrations` row. `SqliteConnection` is the only place PDO is opened, so
+foreign keys and WAL are always set.
+Trade-off: there are no down migrations, and a migration cannot use statements
+that SQLite forbids inside a transaction.

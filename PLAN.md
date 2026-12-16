@@ -230,6 +230,7 @@ Each step is one behaviour plus its tests. It ends with `composer check` output 
      - a page past the end is empty.
 7. **Migrations.**
    - `migrations/001_create_funds.sql`, `src/Storage/Migrator.php` and `bin/migrate`.
+   - `config/funds.php` (database path only), `src/Storage/SqliteConnection.php` and `var/.gitkeep`.
    - Tests: files apply in order, a re-run is a no-op, and applied versions are recorded.
 8. **PdoFundRepository: save, findBySedol and lastRefreshedAt.**
    - It passes the step-5 contract on SQLite `:memory:`.
@@ -238,7 +239,7 @@ Each step is one behaviour plus its tests. It ends with `composer check` output 
 10. **FundSource**, which adds guzzlehttp/guzzle.
     - It fetches the configured URLs concurrently, with timeouts.
     - Anything other than a 200 with valid JSON counts as a failed fetch for that fund.
-    - `config/funds.php` is added.
+    - `config/funds.php` gains the source URLs and timeouts.
     - MockHandler tests:
       - 200 (fixtures);
       - 403 with an XML body;

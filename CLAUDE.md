@@ -27,13 +27,19 @@ Evaluated on: clarity, standardisation, relevant tech, performance, error handli
 - migrations/           plain .sql files, applied in order by bin/migrate
 - bin/migrate           create or update the SQLite schema
 - bin/refresh           fetch and store all funds
-- src/Fund/             Fund, FundFilter, FundPage, FundRepository (interface:
-                        save, findBySedol, search, lastRefreshedAt)
+- var/                  SQLite database (not committed)
+- src/Fund/             Fund, Price, Currency, Document, AssetAllocation,
+                        Holding, FundFilter, FundSort, SortOrder, FundPage,
+                        FundRepository (interface: save, findBySedol, search,
+                        lastRefreshedAt)
 - src/Clock/            Clock (interface), SystemClock, FixedClock
-- src/Storage/          PdoFundRepository, InMemoryFundRepository, Migrator
-- src/Ingest/           FundSource (HTTP client), FundMapper, RefreshFunds
+- src/Storage/          PdoFundRepository, InMemoryFundRepository, Migrator,
+                        SqliteConnection (the only place PDO is opened)
+- src/Ingest/           FundSource (HTTP client), FundMapper, InvalidFundPayload,
+                        RefreshFunds
 - src/Http/             routes, request handlers, error handler
-- tests/                mirrors src/, plus tests/fixtures/*.json
+- tests/                mirrors src/, plus tests/fixtures/*.json and
+                        tests/FundFactory.php
 - PLAN.md               build plan
 - DECISIONS.md          design decisions, trade-offs and open questions
 - FUTURE.md             ideas outside the brief
