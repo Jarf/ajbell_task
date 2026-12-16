@@ -1,0 +1,11 @@
+# Future work
+
+- `minAnalystRating` filter, once the rating direction is confirmed: compare
+  with `>=` or `<=` accordingly, and add it to the repository contract test.
+- Report a stale feed in `/health` once a staleness threshold is defined.
+- Revisit the required-field list after feedback (only SRRI is nullable now).
+- Conditional GET using the CDN's `ETag` / `Last-Modified`.
+- CORS for browser consumers on another origin.
+- OpenAPI description.
+- `/v1` versioning.
+- A user interface.

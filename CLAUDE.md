@@ -7,7 +7,7 @@ Expose a filterable and sortable REST API.
 Evaluated on: clarity, standardisation, relevant tech, performance, error handling, tests.
 
 ## Stack
-- PHP 8.3+, plain PHP for all domain, ingest and storage code.
+- PHP 8.4+, plain PHP for all domain, ingest and storage code.
 - Slim 4 + slim/psr7 for the HTTP layer only.
 - PDO + SQLite for storage. No ORM.
 - Guzzle for fetching the source data.
@@ -27,11 +27,16 @@ Evaluated on: clarity, standardisation, relevant tech, performance, error handli
 - migrations/           plain .sql files, applied in order by bin/migrate
 - bin/migrate           create or update the SQLite schema
 - bin/refresh           fetch and store all funds
-- src/Fund/             Fund, FundFilter, FundPage, FundRepository (interface)
-- src/Storage/          PdoFundRepository, InMemoryFundRepository
+- src/Fund/             Fund, FundFilter, FundPage, FundRepository (interface:
+                        save, findBySedol, search, lastRefreshedAt)
+- src/Clock/            Clock (interface), SystemClock, FixedClock
+- src/Storage/          PdoFundRepository, InMemoryFundRepository, Migrator
 - src/Ingest/           FundSource (HTTP client), FundMapper, RefreshFunds
 - src/Http/             routes, request handlers, error handler
 - tests/                mirrors src/, plus tests/fixtures/*.json
+- PLAN.md               build plan
+- DECISIONS.md          design decisions, trade-offs and open questions
+- FUTURE.md             ideas outside the brief
 
 ## Data rules
 - Source shape: data.{quote, profile, ratings, documents, portfolio}.
@@ -40,7 +45,8 @@ Evaluated on: clarity, standardisation, relevant tech, performance, error handli
 - SRRI is nullable. Null never matches a numeric filter and sorts last.
 - 0 is a valid value. Use strict comparisons; never empty() on numbers.
 - Do not validate that asset allocations sum to 100.
-- Percentages are plain numbers (0.31 means 0.31%). Do not rescale.
+- Store ongoingCharge and percentages exactly as received; do not rescale.
+  Unit unconfirmed (see DECISIONS.md).
 - Map source keys to our own names. Do not expose __typename or SRRI casing.
 - Store fetchedAt separately from lastPriceDate.
 - A failed or invalid fetch for one fund must not affect the others or
@@ -49,6 +55,8 @@ Evaluated on: clarity, standardisation, relevant tech, performance, error handli
 ## Commands
 - Setup:    composer install && php bin/migrate
 - Run:      php -S localhost:8000 -t public
+- One step setup: composer setup                    (install + migrate + refresh)
+- Serve:    composer serve
 - Refresh:  php bin/refresh
 - Schedule: */15 * * * * php /path/to/bin/refresh    (cron example, README only)
 - Test:     vendor/bin/phpunit
@@ -62,9 +70,13 @@ Evaluated on: clarity, standardisation, relevant tech, performance, error handli
 - Record each design decision and its trade-off in DECISIONS.md.
 - Tests never reach the live URLs. FundSource tests use Guzzle's MockHandler
   with saved fixtures, plus synthetic ones (varied charge, rating, null SRRI,
-  GBX and GBP, malformed payload, timeout, 404, 500).
+  GBX and GBP, malformed payload, timeout, 404, 500, 403 with XML body,
+  non-JSON body).
 - HTTP tests call the Slim app in-process with InMemoryFundRepository.
   No test starts a web server.
+- All error responses are RFC 9457 problem details (application/problem+json) with type, title, status and detail. No other error shape.
+- 400 responses list every invalid parameter in the RFC 9457 extension member
+  invalidParams: [{name, reason}].
 
 ## Execution rules
 1. Plan first: list the files to change and the tests to add. Wait for approval.

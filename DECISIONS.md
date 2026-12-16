@@ -1,0 +1,56 @@
+# Decisions
+
+Each entry records the decision and its trade-off.
+
+## PHP 8.4 floor
+`require.php` is `^8.4`: 8.3 is out of active support. `config.platform.php`
+(8.4.0) and PHPStan's `phpVersion` (80400) hold dependencies and analysis to
+the floor, even on an 8.5 machine.
+Trade-off: hosts on 8.3 are excluded, and packages needing a later 8.4 patch
+release cannot be installed.
+
+## Failed fetches
+Any status other than 200, or any body that is not JSON, is a failed fetch.
+The CDN answers an unknown SEDOL with 403 and XML, not 404.
+Trade-off: there is no special handling per status code.
+
+## Open question: ongoing charge unit
+The data does not show whether `0.31` means 0.31%. Charges and percentages are
+stored and exposed exactly as received, with no unit claimed.
+**To clarify with AJ Bell.**
+Trade-off: consumers must be told the unit separately once it is confirmed.
+
+## Open question: analyst rating direction
+Every fund is 4 / "Neutral", so it is unknown whether higher is better. The
+API offers an exact `analystRating` filter only.
+**To clarify with AJ Bell.**
+Trade-off: consumers cannot ask for "this rating or better".
+
+## Strict payload validation
+Every field except SRRI is required. An invalid payload is rejected and the
+fund's last good record is kept. Empty documents and holdings are allowed.
+Trade-off: a source change to any required field stops that fund updating.
+
+## lastRefreshedAt and health
+`lastRefreshedAt` is the newest `fetched_at` across funds; there is no refresh
+run table. `/health` returns 503 while no fund is stored.
+Trade-off: a partial failure is not visible in this value.
+
+## Child tables, not a JSON column
+Documents, asset allocations and holdings have their own tables.
+Trade-off: the detail view needs four reads instead of one, but the data stays
+relational and queryable.
+
+## Prices as REAL
+GBX prices carry fractional pence (118.561), so integer minor units do not fit.
+Trade-off: binary floating point is not exact. Prices are displayed and
+sorted, never summed.
+
+## Strict query parameters
+Unknown, repeated or invalid query parameters return 400, listing every
+offender in `invalidParams`.
+Trade-off: less forgiving for clients, but a typo cannot silently return
+unfiltered results.
+
+## PHPUnit version
+PHPUnit 12.5 because 13 needs PHP >= 8.4.1 and I have pinned it to 8.4.0 as per the current supported PHP versions
