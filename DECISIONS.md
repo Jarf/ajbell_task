@@ -158,3 +158,10 @@ rejected rather than silently overwritten. Whole numbers are limited to nine
 digits with no leading zeros. An unknown sector is an empty result, not a 400.
 Trade-off: a little parsing of our own, and stricter number formats than PHP
 would accept.
+
+## List metadata
+`lastRefreshedAt` in `meta` covers all funds, not only the matches. With no
+funds stored, `GET /funds` is a 200 with an empty list; `/health` is what
+reports unavailable.
+Trade-off: it is read separately from the page, so during a refresh it can be
+newer than the funds listed.

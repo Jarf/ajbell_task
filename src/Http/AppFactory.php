@@ -21,6 +21,7 @@ final class AppFactory
     {
         $app = new App(new ResponseFactory());
         $app->get('/health', new HealthHandler($repository, $log));
+        $app->get('/funds', new ListFundsHandler($repository));
         $app->get('/funds/{sedol}', new ShowFundHandler($repository));
 
         $app->addRoutingMiddleware();

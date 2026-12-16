@@ -14,7 +14,6 @@ use App\Storage\InMemoryFundRepository;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Psr\Http\Message\ResponseInterface;
-use Psr\Http\Message\ServerRequestInterface;
 use Slim\Psr7\Factory\ServerRequestFactory;
 
 final class ListFundsQueryTest extends TestCase
@@ -122,7 +121,7 @@ final class ListFundsQueryTest extends TestCase
 
     public function testRejectionIsA400ProblemAndIsNotLogged(): void
     {
-        $response = $this->request('/query?perPage=abc&colour=red');
+        $response = $this->request('/funds?perPage=abc&colour=red');
 
         self::assertSame(400, $response->getStatusCode());
         self::assertSame('application/problem+json', $response->getHeaderLine('Content-Type'));
@@ -144,7 +143,7 @@ final class ListFundsQueryTest extends TestCase
 
     public function testNameWithInvalidBytesIsStillA400(): void
     {
-        $response = $this->request('/query?%FF=1');
+        $response = $this->request('/funds?%FF=1');
 
         self::assertSame(400, $response->getStatusCode());
         self::assertStringContainsString("\"name\":\"\u{FFFD}\"", (string) $response->getBody());
@@ -162,16 +161,10 @@ final class ListFundsQueryTest extends TestCase
         self::fail("Expected {$query} to be rejected.");
     }
 
-    /** Through a test-only route: GET /funds arrives in step 15. */
     private function request(string $uri): ResponseInterface
     {
         $app = AppFactory::create(new InMemoryFundRepository(), function (string $message): void {
             $this->logged[] = $message;
-        });
-        $app->get('/query', static function (ServerRequestInterface $request, ResponseInterface $response) {
-            ListFundsQuery::parse($request->getUri()->getQuery());
-
-            return $response;
         });
 
         return $app->handle((new ServerRequestFactory())->createServerRequest('GET', $uri));
